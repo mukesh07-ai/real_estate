@@ -1,0 +1,21 @@
+# *
+User-agent: *
+Allow: /
+
+# Disallow specific paths
+Disallow: /api/
+Disallow: /upload/
+Disallow: /profile/edit
+Disallow: /auth/
+
+# Disallow search results with query parameters to avoid duplicate content
+Disallow: /search?*
+
+# Allow main search page
+Allow: /search$
+
+# Sitemap location
+Sitemap: https://www.merijameen.in/sitemap.xml
+
+# Crawl delay (optional, adjust as needed)
+Crawl-delay: 1

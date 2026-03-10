@@ -1,0 +1,256 @@
+/* ═══════════════════════════════════════════════════════════════
+   MERI ZAMEEN — Design Token System
+   All CSS custom properties for the entire application.
+   Light mode: :root   |   Dark mode: [data-theme="dark"]
+   Usage: var(--token-name)  — NEVER hardcode hex/rgb values in components.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── LIGHT MODE ─────────────────────────────────────────────── */
+:root {
+  /* BACKGROUNDS */
+  --bg-base: #f8fafc;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --bg-overlay: rgba(248, 250, 252, 0.85);
+  --bg-invert: #0b1120;
+
+  /* BORDERS */
+  --border-default: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --border-subtle: #f1f5f9;
+  --border-accent: #0f766e;
+
+  /* TEXT */
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --text-disabled: #9ca3af;
+  --text-inverse: #f8fafc;
+  --text-accent: #0f766e;
+  --text-on-accent: #ffffff;
+  --text-success: #15803d;
+  --text-warning: #b45309;
+  --text-error: #b91c1c;
+  --text-info: #1d4ed8;
+
+  /* ACCENT / BRAND — Deep Teal & Warm Gold */
+  --accent-primary: #0f766e;
+  --accent-primary-hover: #115e59;
+  --accent-primary-soft: #ccfbf1;
+  --accent-secondary: #f59e0b;
+  --accent-secondary-hover: #d97706;
+  --accent-secondary-soft: #fef3c7;
+
+  /* STATUS — Success */
+  --status-success-bg: #f0fdf4;
+  --status-success-text: #166534;
+  --status-success-border: #bbf7d0;
+  /* STATUS — Warning */
+  --status-warning-bg: #fffbeb;
+  --status-warning-text: #92600a;
+  --status-warning-border: #fde68a;
+  /* STATUS — Error */
+  --status-error-bg: #fef2f2;
+  --status-error-text: #b91c1c;
+  --status-error-border: #fecaca;
+  /* STATUS — Info */
+  --status-info-bg: #eff6ff;
+  --status-info-text: #1d4ed8;
+  --status-info-border: #bfdbfe;
+
+  /* PROPERTY BADGES */
+  --badge-sale-bg: #0f766e;
+  --badge-sale-text: #ffffff;
+  --badge-rent-bg: #f59e0b;
+  --badge-rent-text: #ffffff;
+  --badge-sold-bg: #6b7280;
+  --badge-sold-text: #ffffff;
+  --badge-new-bg: #10b981;
+  --badge-new-text: #ffffff;
+  --badge-featured-bg: #f59e0b;
+  --badge-featured-text: #ffffff;
+
+  /* INTERACTIVE STATES */
+  --focus-ring: rgba(15, 118, 110, 0.4);
+  --hover-overlay: rgba(0, 0, 0, 0.04);
+  --pressed-overlay: rgba(0, 0, 0, 0.08);
+  --selected-bg: #ccfbf1;
+  --selected-border: #0f766e;
+
+  /* SHADOWS (Softer, modern) */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md:
+    0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --shadow-lg:
+    0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+  --shadow-xl:
+    0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+  --shadow-accent: 0 4px 14px 0 rgba(15, 118, 110, 0.39);
+
+  /* TYPOGRAPHY */
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "Inter", system-ui, sans-serif;
+
+  /* TYPE SCALE */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-6xl: 3.75rem;
+  --text-7xl: 4.5rem;
+
+  /* SPACING / RADIUS (More rounded) */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* TRANSITIONS */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+
+  /* SHADCN OVERRIDES — map to our token system */
+  --background: 210 40% 98%;
+  /* #F8FAFC */
+  --foreground: 222 47% 11%;
+  /* #111827 */
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 11%;
+  --primary: 175 77% 26%;
+  /* #0F766E */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 38 92% 50%;
+  /* #F59E0B */
+  --secondary-foreground: 0 0% 100%;
+  --muted: 210 40% 96.1%;
+  --muted-foreground: 215.4 16.3% 46.9%;
+  --accent: 210 40% 96.1%;
+  --accent-foreground: 222.2 47.4% 11.2%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 214.3 31.8% 91.4%;
+  --input: 214.3 31.8% 91.4%;
+  --ring: 175 77% 26%;
+  --radius: 0.75rem;
+}
+
+/* ── DARK MODE ──────────────────────────────────────────────── */
+[data-theme="dark"],
+.dark {
+  /* BACKGROUNDS */
+  --bg-base: #0b1120;
+  --bg-elevated: #1e293b;
+  --bg-subtle: #0f172a;
+  --bg-overlay: rgba(11, 17, 32, 0.85);
+  --bg-invert: #f8fafc;
+
+  /* BORDERS */
+  --border-default: #334155;
+  --border-strong: #475569;
+  --border-subtle: #1e293b;
+  --border-accent: #14b8a6;
+
+  /* TEXT */
+  --text-primary: #e5e7eb;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  --text-disabled: #4b5563;
+  --text-inverse: #111827;
+  --text-accent: #2dd4bf;
+  --text-on-accent: #022c22;
+  --text-success: #4ade80;
+  --text-warning: #fcd34d;
+  --text-error: #f87171;
+  --text-info: #60a5fa;
+
+  /* ACCENT / BRAND */
+  --accent-primary: #14b8a6;
+  --accent-primary-hover: #0d9488;
+  --accent-primary-soft: #042f2e;
+  --accent-secondary: #fbbf24;
+  --accent-secondary-hover: #f59e0b;
+  --accent-secondary-soft: #451a03;
+
+  /* STATUS — Success */
+  --status-success-bg: #052e16;
+  --status-success-text: #4ade80;
+  --status-success-border: #166534;
+  /* STATUS — Warning */
+  --status-warning-bg: #422006;
+  --status-warning-text: #fcd34d;
+  --status-warning-border: #92600a;
+  /* STATUS — Error */
+  --status-error-bg: #450a0a;
+  --status-error-text: #f87171;
+  --status-error-border: #b91c1c;
+  /* STATUS — Info */
+  --status-info-bg: #172554;
+  --status-info-text: #60a5fa;
+  --status-info-border: #1e3a8a;
+
+  /* PROPERTY BADGES */
+  --badge-sale-bg: #14b8a6;
+  --badge-sale-text: #022c22;
+  --badge-rent-bg: #fbbf24;
+  --badge-rent-text: #451a03;
+  --badge-sold-bg: #4b5563;
+  --badge-sold-text: #f9fafb;
+  --badge-new-bg: #059669;
+  --badge-new-text: #ffffff;
+  --badge-featured-bg: #d97706;
+  --badge-featured-text: #fef3c7;
+
+  /* INTERACTIVE STATES */
+  --focus-ring: rgba(20, 184, 166, 0.4);
+  --hover-overlay: rgba(255, 255, 255, 0.05);
+  --pressed-overlay: rgba(255, 255, 255, 0.1);
+  --selected-bg: #042f2e;
+  --selected-border: #14b8a6;
+
+  /* SHADOWS — modified for dark */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+  --shadow-md:
+    0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+  --shadow-lg:
+    0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.25);
+  --shadow-xl:
+    0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+  --shadow-accent: 0 4px 14px 0 rgba(20, 184, 166, 0.2);
+
+  /* SHADCN OVERRIDES — dark */
+  --background: 223 49% 8.4%;
+  /* #0B1120 approx */
+  --foreground: 210 40% 98%;
+  /* #E5E7EB */
+  --card: 217.2 32.6% 17.5%;
+  /* #1E293B */
+  --card-foreground: 210 40% 98%;
+  --popover: 217.2 32.6% 17.5%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 173 80% 40%;
+  /* #14B8A6 approx */
+  --primary-foreground: 175 100% 9%;
+  --secondary: 43 96% 56%;
+  /* #FBBF24 approx */
+  --secondary-foreground: 45 100% 9%;
+  --muted: 217.2 32.6% 17.5%;
+  --muted-foreground: 215 20.2% 65.1%;
+  --accent: 217.2 32.6% 17.5%;
+  --accent-foreground: 210 40% 98%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 217.2 32.6% 17.5%;
+  --input: 217.2 32.6% 17.5%;
+  --ring: 173 80% 40%;
+}

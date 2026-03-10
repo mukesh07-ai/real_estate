@@ -1,0 +1,655 @@
+/* Import design tokens — must be first */
+@import './tokens.css';
+
+/* Google Fonts — loaded via next/font/google in layout.tsx */
+/* Fallback stacks defined here for non-JS environments */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── GLOBAL BASE STYLES ─────────────────────────────────────── */
+@layer base {
+
+  /* Theme transition — on html only to avoid multi-cascade jank */
+  html {
+    transition: background-color 0.25s ease, color 0.25s ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: var(--font-inter), var(--font-body), system-ui, sans-serif;
+    font-size: var(--text-base);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* Headings use Bricolage Grotesque for display impact */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-bricolage), var(--font-display), system-ui, sans-serif;
+    color: var(--text-primary);
+    line-height: 1.2;
+    font-weight: 700;
+  }
+
+  h1 {
+    font-size: var(--text-4xl);
+  }
+
+  h2 {
+    font-size: var(--text-3xl);
+  }
+
+  h3 {
+    font-size: var(--text-2xl);
+  }
+
+  h4 {
+    font-size: var(--text-xl);
+  }
+
+  h5 {
+    font-size: var(--text-lg);
+  }
+
+  h6 {
+    font-size: var(--text-base);
+  }
+
+  /* Prices, stats, counts, badges use monospaced font */
+  .font-stat,
+  .font-price {
+    font-family: var(--font-mono);
+  }
+
+  /* Links */
+  a {
+    color: var(--text-accent);
+    transition: color var(--transition-fast);
+  }
+
+  a:hover {
+    color: var(--accent-primary);
+  }
+
+  /* Focus ring — global */
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Selection highlight */
+  ::selection {
+    background-color: var(--accent-primary-soft);
+    color: var(--text-primary);
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg-subtle);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: var(--radius-full);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+  }
+}
+
+/* ── UTILITY CLASSES ────────────────────────────────────────── */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Only visible in print output */
+  .print-only {
+    display: none;
+  }
+
+  /* Hides on print */
+  .no-print {
+    /* will be hidden via @media print */
+  }
+
+  /* Glassmorphism helper */
+  .glass {
+    background: var(--bg-overlay);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-subtle);
+  }
+
+  /* Card hover lift */
+  .hover-lift {
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Property badge variants */
+  .badge-sale {
+    background-color: var(--badge-sale-bg);
+    color: var(--badge-sale-text);
+  }
+
+  .badge-rent {
+    background-color: var(--badge-rent-bg);
+    color: var(--badge-rent-text);
+  }
+
+  .badge-sold {
+    background-color: var(--badge-sold-bg);
+    color: var(--badge-sold-text);
+  }
+
+  .badge-new {
+    background-color: var(--badge-new-bg);
+    color: var(--badge-new-text);
+  }
+
+  .badge-featured {
+    background-color: var(--badge-featured-bg);
+    color: var(--badge-featured-text);
+  }
+
+  /* Gradient text */
+  .text-gradient {
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── FULL-WIDTH LAYOUT SYSTEM ─────────────────────────────── */
+
+  /* Standard full-width page container: max-w-screen-2xl with responsive padding */
+  .page-container {
+    @apply max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12;
+  }
+
+  /* Narrower content container e.g. forms, detail views */
+  .container-content {
+    @apply max-w-5xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Full-width section with comfortable vertical spacing */
+  .page-section {
+    @apply py-14 md:py-20 w-full;
+  }
+
+  /* Font utilities */
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  /* Section heading pattern */
+  .section-heading {
+    @apply text-3xl md:text-4xl font-bold text-foreground font-display tracking-tight;
+  }
+
+  .section-subheading {
+    @apply text-lg text-muted-foreground max-w-2xl mx-auto;
+  }
+}
+
+/* ── PRINT STYLES ───────────────────────────────────────────── */
+@media print {
+
+  /* Make print-only elements visible */
+  .print-only {
+    display: block !important;
+  }
+
+  /* Hide everything non-essential */
+  nav,
+  footer,
+  .no-print,
+  .print-button-wrapper,
+  [role="banner"],
+  [role="navigation"],
+  .ads-wrapper,
+  #__next>div>.fixed,
+  button:not(.print-include),
+  .sticky {
+    display: none !important;
+  }
+
+  /* Page setup */
+  @page {
+    size: A4 portrait;
+    margin: 15mm;
+  }
+
+  @page :first {
+    margin-top: 10mm;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  /* Print header — hidden on screen, shown on print */
+  .print-header {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8mm;
+    border-bottom: 1.5pt solid #333;
+    margin-bottom: 8mm;
+  }
+
+  .print-header .print-logo {
+    font-size: 16pt;
+    font-weight: 800;
+    color: #1A1614;
+  }
+
+  .print-header .print-date {
+    font-size: 9pt;
+    color: #555;
+  }
+
+  /* Print footer */
+  .print-footer {
+    display: block !important;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 8pt;
+    color: #777;
+    border-top: 0.5pt solid #ccc;
+    padding-top: 3mm;
+  }
+
+  /* Page number */
+  .print-footer::after {
+    content: "Page " counter(page) " of " counter(pages);
+    display: block;
+  }
+
+  /* Property detail print layout */
+  #property-print-content,
+  #share-print-area {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Property title */
+  .property-print-title {
+    font-size: 18pt;
+    font-weight: 800;
+    margin-bottom: 4mm;
+    color: #1A1614;
+  }
+
+  /* Price stands out */
+  .property-print-price {
+    font-size: 16pt;
+    font-weight: 700;
+    color: #C94820;
+    margin-bottom: 4mm;
+  }
+
+  /* Cards flatten */
+  .card,
+  [class*="rounded"] {
+    border: 0.5pt solid #ccc !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    break-inside: avoid;
+  }
+
+  /* Images scale properly */
+  img {
+    max-width: 55% !important;
+    height: auto !important;
+    float: none !important;
+    display: block;
+    margin: 4mm auto;
+    break-inside: avoid;
+  }
+
+  /* Property gallery — show only first image in print */
+  .property-gallery img:not(:first-child) {
+    display: none !important;
+  }
+
+  /* Avoid page breaks inside key sections */
+  .property-stat-card,
+  .location-details,
+  .amenities-section,
+  .contact-info-print,
+  h2,
+  h3 {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Stats row — inline on print */
+  .property-stats-grid {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 4mm !important;
+  }
+
+  /* Amenities as comma list */
+  .amenities-list {
+    display: block !important;
+  }
+
+  .amenities-list span::after {
+    content: ", ";
+  }
+
+  .amenities-list span:last-child::after {
+    content: "";
+  }
+
+  /* Links show URL */
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 8pt;
+    color: #666;
+  }
+
+  a[href^="#"]::after,
+  a[href^="javascript"]::after {
+    content: "";
+  }
+}
+
+/* ── REDUCED MOTION ─────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── HERO SECTION ANIMATIONS ─────────────────────────────────── */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-animate {
+  animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: 0.1s;
+  opacity: 0;
+}
+
+.hero-animate-delay {
+  animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: 0.35s;
+  opacity: 0;
+}
+
+.hero-animate-delay2 {
+  animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: 0.55s;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-animate,
+  .hero-animate-delay,
+  .hero-animate-delay2 {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* ── FONT UTILITY SHORTHAND ─────────────────────────────────── */
+.font-bricolage {
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+}
+
+.font-inter-body {
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+
+/* ── DARK MODE — GLOBAL OVERRIDES ───────────────────────────────────────────
+   Most components use hardcoded Tailwind gray/white classes without dark:
+   variants. These overrides ensure every page is readable in dark mode
+   without having to touch every individual component.
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* ── Backgrounds ── */
+.dark .bg-white,
+.dark .bg-white\/90,
+.dark .bg-white\/80,
+.dark .bg-white\/70,
+.dark .bg-white\/60,
+.dark .bg-white\/50 {
+  background-color: hsl(var(--card)) !important;
+}
+
+.dark .bg-gray-50 {
+  background-color: hsl(222.2 47% 8%) !important;
+}
+
+.dark .bg-gray-100 {
+  background-color: hsl(222.2 47% 10%) !important;
+}
+
+.dark .bg-gray-200 {
+  background-color: hsl(222.2 47% 13%) !important;
+}
+
+.dark .bg-gray-800 {
+  background-color: hsl(222.2 47% 14%) !important;
+}
+
+.dark .bg-gray-900 {
+  background-color: hsl(222.2 84% 6%) !important;
+}
+
+.dark .bg-gray-950 {
+  background-color: hsl(222.2 84% 4%) !important;
+}
+
+/* ── Text ── */
+.dark .text-gray-900,
+.dark .text-gray-800 {
+  color: hsl(210 40% 96%) !important;
+}
+
+.dark .text-gray-700 {
+  color: hsl(210 20% 88%) !important;
+}
+
+.dark .text-gray-600 {
+  color: hsl(215 15% 75%) !important;
+}
+
+.dark .text-gray-500,
+.dark .text-gray-400 {
+  color: hsl(215 15% 60%) !important;
+}
+
+.dark .text-gray-300 {
+  color: hsl(215 15% 50%) !important;
+}
+
+/* ── Borders ── */
+.dark .border-gray-100,
+.dark .border-gray-200 {
+  border-color: hsl(217.2 32.6% 18%) !important;
+}
+
+.dark .border-gray-300,
+.dark .border-gray-400 {
+  border-color: hsl(217.2 32.6% 22%) !important;
+}
+
+.dark .border-gray-700,
+.dark .border-gray-800 {
+  border-color: hsl(217.2 32.6% 25%) !important;
+}
+
+/* ── White text on colored backgrounds — keep white ── */
+.dark .text-white {
+  color: #ffffff !important;
+}
+
+/* ── Cards / elevated surfaces ── */
+.dark [class*="shadow-md"],
+.dark [class*="shadow-lg"],
+.dark [class*="shadow-xl"],
+.dark [class*="shadow-2xl"] {
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* ── Green section backgrounds (hero, CTA) — keep their colors ── */
+.dark .bg-green-600,
+.dark .bg-green-700,
+.dark .bg-green-800,
+.dark [class*="from-green-"],
+.dark [class*="via-green-"],
+.dark [class*="to-green-"] {
+  /* Keep green sections, no override */
+}
+
+/* ── Green text tokens ── */
+.dark .text-green-600 {
+  color: hsl(142 76% 48%) !important;
+}
+
+.dark .text-green-500 {
+  color: hsl(142 76% 55%) !important;
+}
+
+/* ── Input fields ── */
+.dark input,
+.dark textarea,
+.dark select {
+  background-color: hsl(var(--input)) !important;
+  color: hsl(var(--foreground)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: hsl(var(--muted-foreground)) !important;
+}
+
+/* ── Shadcn Card — already uses CSS vars; reinforce ── */
+.dark .card,
+.dark [class*="rounded-lg"][class*="border"],
+.dark [class*="rounded-xl"][class*="border"] {
+  background-color: hsl(var(--card));
+  color: hsl(var(--card-foreground));
+  border-color: hsl(var(--border));
+}
+
+/* ── Property type filter cards & similar ── */
+.dark .bg-green-100 {
+  background-color: hsl(142 30% 15%) !important;
+}
+
+.dark .bg-green-50,
+.dark [class*="from-green-50"],
+.dark [class*="to-green-100"] {
+  background-color: hsl(142 30% 12%) !important;
+}
+
+.dark .border-green-200 {
+  border-color: hsl(142 30% 22%) !important;
+}
+
+/* ── Amber / warning tones ── */
+.dark .bg-amber-50 {
+  background-color: hsl(38 80% 10%) !important;
+}
+
+.dark .text-amber-800 {
+  color: hsl(38 80% 70%) !important;
+}
+
+.dark .border-amber-200 {
+  border-color: hsl(38 80% 25%) !important;
+}
+
+/* ── Blue tones ── */
+.dark .bg-blue-100 {
+  background-color: hsl(210 80% 10%) !important;
+}
+
+/* ── Purple tones ── */
+.dark .bg-purple-100 {
+  background-color: hsl(270 50% 12%) !important;
+}
+
+/* ── Dividers ── */
+.dark hr {
+  border-color: hsl(var(--border)) !important;
+}
+
+/* ── Backdrop / overlay elements ── */
+.dark .bg-black\/50,
+.dark .bg-black\/60 {
+  background-color: rgba(0, 0, 0, 0.75) !important;
+}
+
+/* ── Gradient backgrounds: white-to-green fades ── */
+.dark [class*="bg-gradient-to"] {
+  /* Let gradient backgrounds keep their own colors */
+}
+
+/* ── Ensure body & root always use token system ── */
+.dark body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+}

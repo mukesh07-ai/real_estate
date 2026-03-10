@@ -1,0 +1,8 @@
+# Netlify redirects for Next.js routing
+# Redirect non-www to www (SSL certificate is for www.merijameen.in)
+https://merijameen.in/* https://www.merijameen.in/:splat 301!
+
+# API routes (if using Netlify functions)
+/api/* /.netlify/functions/:splat 200
+
+# Next.js handles all other routes - no fallback needed

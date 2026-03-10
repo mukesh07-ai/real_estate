@@ -1,0 +1,31 @@
+IMPORTANT: Facebook Preview Image Required
+
+The Facebook preview feature requires an OG image at: /public/og-image.jpg
+
+Image Specifications:
+- Size: 1200x630 pixels (recommended)
+- Format: JPG, PNG, or WebP
+- Minimum: 200x200 pixels
+- Maximum: 8MB
+
+How to Create:
+1. Create a branded image with:
+   - Your logo (मेरी जमीन)
+   - Text: "Find Your Perfect Property Across India"
+   - Background: Green and professional colors matching your brand
+   - High contrast for readability
+
+2. Save as: public/og-image.jpg
+
+3. Optional: Also create public/twitter-image.jpg (same design or 1200x675 ratio)
+
+Tools to Create:
+- Canva.com (free)
+- Figma (free)
+- Adobe Express
+- Any image editor
+
+Once you add og-image.jpg to the public folder:
+1. Deploy the changes
+2. Test with Facebook Debugger: https://developers.facebook.com/tools/debug/
+3. Clear Facebook cache and try sharing again
